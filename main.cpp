@@ -48,10 +48,13 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    // Validate that the limit is a positive integer
     if (limit < 1) {
         std::cerr << "Error: Limit must be a positive integer.\n";
         return 1;
     }    
+
+    values.clear(); // Clear the vector to ensure it's empty before generating new values
 
     // Add the first two prime numbers to the vector as they are special cases
     values.push_back(2);
@@ -95,6 +98,6 @@ int main(int argc, char* argv[]) {
 	std::cout << "\n\nCount: " << values.size()
 		<< "\nSum: " << std::accumulate(values.begin(), values.end(), 0LL)
 		<< "\n";
-    std::cout << "Generated " << "in " << elapsedTime.count() << " seconds.\n";
+    std::cout << "Generated " << values.size() << " primes in " << elapsedTime.count() << " seconds.\n";
 	return 0;
 }
