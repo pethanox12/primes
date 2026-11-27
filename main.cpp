@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <chrono>
 #include <iomanip>
-#include <cmath>
+#include <fstream>
 
 // Global vector to store the integer values
 std::vector<unsigned int> values;
@@ -24,14 +24,8 @@ void GeneratePrimes(unsigned int limit) {
     // Generate prime numbers until we reach the limit
     while (values.size() < limit) {
         bool isPrime = true;
-        //unsigned int sqrtTestValue = static_cast<unsigned int>(std::sqrt(testValue));
 
         for (unsigned int prime : values) {
-/**
- * It would be interesting to compare the speed of using prime * prime repeatedly versus
- * a comparison with the square root of the test value. The former avoids the overhead of calculating the square root multiple times, while the latter may be more intuitive and easier to read. 
- */
-            //if (prime > sqrtTestValue) break; // No need to check beyond the square root
             if (prime * prime > testValue) break; // No need to check beyond the square root
             if (testValue % prime == 0) {
                 isPrime = false;
@@ -108,6 +102,22 @@ int main(int argc, char* argv[]) {
             std::cout << "\n";
         }
 	}
+
+    // Write the results to a file named "primes.txt" ten per line
+    std::ofstream outFile(std::to_string(limit) + "_primes.txt");
+    if (!outFile) {
+        std::cerr << "Error: Could not open file for writing.\n";
+        return 1;
+    }
+    column = 0;
+    for (unsigned int value : values) {
+        outFile << std::setw(12) << value;
+        if (++column % 10 == 0) {
+            outFile << "\n";
+        }   
+    }
+
+    outFile.close();
 
     // Print the count and sum of the generated prime numbers
 	std::cout << "\n\nCount: " << values.size()
